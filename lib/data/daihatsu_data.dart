@@ -22,11 +22,7 @@ final daihatsuList = [
     price: 230000000,
     description:
         'New Terios hadir dengan tampilan sporty dan performa tangguh untuk segala medan.',
-    features: [
-      '7-Seater',
-      'Hill Start Assist',
-      'Stability Control',
-    ],
+    features: ['7-Seater', 'Hill Start Assist', 'Stability Control'],
   ),
   DaihatsuItem(
     name: 'All New Xenia',

@@ -1,32 +1,52 @@
 import 'package:flutter/material.dart';
 import '../models/daihatsu_item.dart';
-import 'daihatsu_type_chip.dart';
 
 class DaihatsuListTile extends StatelessWidget {
   final DaihatsuItem item;
   final bool isFavorite;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final VoidCallback? onFavoriteTap;
 
   const DaihatsuListTile({
     super.key,
     required this.item,
     required this.isFavorite,
-    required this.onTap,
+    this.onTap,
+    this.onFavoriteTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       onTap: onTap,
-      leading: Hero(
-        tag: item.name,
-        child: Image.asset(item.image, width: 55, height: 55),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      leading: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: Image.asset(
+          item.image,
+          width: 80,
+          height: 60,
+          fit: BoxFit.cover,
+        ),
       ),
-      title: Text(item.name),
-      subtitle: DaihatsuTypeChip(type: item.type),
-      trailing: Icon(
-        isFavorite ? Icons.favorite : Icons.favorite_border,
-        color: isFavorite ? Colors.red : Colors.grey,
+      title: Text(
+        item.name,
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ),
+      subtitle: Text("Rp ${item.price}"),
+      trailing: GestureDetector(
+        onTap: onFavoriteTap,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Icon(Icons.favorite_border, size: 28, color: Colors.black87),
+            Icon(
+              isFavorite ? Icons.favorite : Icons.favorite_border,
+              size: 22,
+              color: isFavorite ? Colors.red : Colors.grey.shade800,
+            ),
+          ],
+        ),
       ),
     );
   }
